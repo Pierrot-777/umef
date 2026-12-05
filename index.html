@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bienvenue</title>
+    <title>Accueil | Mon site</title>
     <style>
       :root {
         font-family: Arial, sans-serif;
-        color: #1f2937;
-        background: #f3f4f6;
+        color: #172554;
+        background: #eff6ff;
       }
 
       body {
@@ -19,37 +19,57 @@
       }
 
       main {
-        max-width: 36rem;
-        margin: 1rem;
-        padding: 3rem 2rem;
+        max-width: 40rem;
+        margin: 1.5rem;
+        padding: clamp(2rem, 8vw, 4rem);
         text-align: center;
         background: white;
-        border-radius: 1rem;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        border-radius: 1.25rem;
+        box-shadow: 0 16px 40px rgba(30, 64, 175, 0.1);
+      }
+
+      .eyebrow {
+        margin: 0 0 1rem;
+        color: #2563eb;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
       }
 
       h1 {
-        margin: 0 0 1rem;
-        font-size: clamp(2rem, 8vw, 4rem);
+        margin: 0;
+        font-size: clamp(2.5rem, 9vw, 4.5rem);
+        letter-spacing: -0.05em;
       }
 
       p {
-        margin: 0;
-        color: #6b7280;
+        margin: 1.25rem 0 0;
+        color: #475569;
         line-height: 1.6;
       }
 
       a {
         display: inline-block;
-        margin-top: 1.5rem;
-        color: #2563eb;
+        margin-top: 2rem;
+        padding: 0.8rem 1.2rem;
+        border-radius: 0.6rem;
+        color: white;
+        background: #2563eb;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      a:hover {
+        background: #1d4ed8;
       }
     </style>
   </head>
   <body>
     <main>
-      <h1>Bienvenue</h1>
-      <p>Une page simple, prête à être personnalisée.</p>
+      <p class="eyebrow">Un nouvel espace</p>
+      <h1>Bienvenue chez vous.</h1>
+      <p>Découvrez notre site et explorez les idées et les projets qui nous inspirent.</p>
       <a href="apropos.html">En savoir plus</a>
     </main>
   </body>
