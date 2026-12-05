@@ -3,74 +3,519 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Accueil | Mon site</title>
+    <meta
+      name="description"
+      content="La Table d'Émile, une cuisine de saison généreuse et faite maison au cœur de Lyon."
+    />
+    <title>La Table d'Émile — Cuisine de saison à Lyon</title>
     <style>
       :root {
-        font-family: Arial, sans-serif;
-        color: #172554;
-        background: #eff6ff;
+        color-scheme: light;
+        font-family: Georgia, "Times New Roman", serif;
+        color: #24261f;
+        background: #f8f6f0;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        --olive: #47543b;
+        --rust: #b95e3d;
+        --cream: #f8f6f0;
+        --muted: #73756c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
       }
 
       body {
-        min-height: 100vh;
+        min-width: 320px;
         margin: 0;
-        display: grid;
-        place-items: center;
-      }
-
-      main {
-        max-width: 40rem;
-        margin: 1.5rem;
-        padding: clamp(2rem, 8vw, 4rem);
-        text-align: center;
-        background: white;
-        border-radius: 1.25rem;
-        box-shadow: 0 16px 40px rgba(30, 64, 175, 0.1);
-      }
-
-      .eyebrow {
-        margin: 0 0 1rem;
-        color: #2563eb;
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(2.5rem, 9vw, 4.5rem);
-        letter-spacing: -0.05em;
-      }
-
-      p {
-        margin: 1.25rem 0 0;
-        color: #475569;
-        line-height: 1.6;
       }
 
       a {
-        display: inline-block;
-        margin-top: 2rem;
-        padding: 0.8rem 1.2rem;
-        border-radius: 0.6rem;
+        color: inherit;
+      }
+
+      .site-header {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: 0;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.5rem clamp(1.25rem, 6vw, 6rem);
         color: white;
-        background: #2563eb;
+      }
+
+      .brand {
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+      }
+
+      .brand span {
+        color: #e4b18b;
+      }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        gap: clamp(1rem, 3vw, 2.5rem);
+        font-family: Arial, sans-serif;
+        font-size: 0.82rem;
+      }
+
+      .site-nav a {
+        text-decoration: none;
+      }
+
+      .site-nav a:hover,
+      .text-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+      }
+
+      .nav-reserve {
+        padding: 0.75rem 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.75);
+      }
+
+      .hero {
+        position: relative;
+        display: flex;
+        min-height: min(760px, 94vh);
+        align-items: center;
+        background:
+          linear-gradient(90deg, rgba(20, 23, 17, 0.74), rgba(20, 23, 17, 0.18)),
+          url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2200&q=85")
+            center 55% / cover;
+        color: white;
+      }
+
+      .hero-content {
+        width: min(760px, 100%);
+        padding: 8rem clamp(1.5rem, 10vw, 9rem) 5rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 1.1rem;
+        color: #e4b18b;
+        font-family: Arial, sans-serif;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 700px;
+        margin-bottom: 1.25rem;
+        font-size: clamp(3.2rem, 8vw, 6.7rem);
+        font-weight: 400;
+        letter-spacing: -0.055em;
+        line-height: 0.98;
+      }
+
+      .hero-copy {
+        max-width: 440px;
+        margin-bottom: 2rem;
+        color: rgba(255, 255, 255, 0.86);
+        font-family: Arial, sans-serif;
+        font-size: 1rem;
+        line-height: 1.75;
+      }
+
+      .button {
+        display: inline-block;
+        padding: 1rem 1.35rem;
+        background: var(--rust);
+        color: white;
+        font-family: Arial, sans-serif;
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 160ms ease;
+      }
+
+      .button:hover {
+        background: #98472f;
+      }
+
+      .section {
+        padding: clamp(4rem, 9vw, 7.5rem) clamp(1.5rem, 8vw, 8rem);
+      }
+
+      .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1fr);
+        align-items: center;
+        gap: clamp(2.5rem, 8vw, 8rem);
+      }
+
+      .intro h2,
+      .menu-heading h2,
+      .story h2,
+      .reservation h2 {
+        margin-bottom: 1.25rem;
+        font-size: clamp(2.4rem, 5vw, 4.2rem);
+        font-weight: 400;
+        letter-spacing: -0.045em;
+        line-height: 1.05;
+      }
+
+      .intro-copy,
+      .story-copy {
+        max-width: 500px;
+        color: var(--muted);
+        font-family: Arial, sans-serif;
+        font-size: 0.95rem;
+        line-height: 1.85;
+      }
+
+      .text-link {
+        display: inline-block;
+        margin-top: 0.6rem;
+        color: var(--olive);
+        font-family: Arial, sans-serif;
+        font-size: 0.85rem;
         font-weight: 700;
         text-decoration: none;
       }
 
-      a:hover {
-        background: #1d4ed8;
+      .intro-image {
+        display: block;
+        width: 100%;
+        height: clamp(280px, 42vw, 500px);
+        object-fit: cover;
+      }
+
+      .menu-section {
+        background: #efede5;
+      }
+
+      .menu-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .menu-heading h2 {
+        margin-bottom: 0;
+      }
+
+      .menu-heading .eyebrow {
+        margin-bottom: 0.85rem;
+        color: var(--rust);
+      }
+
+      .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+
+      .dish {
+        min-width: 0;
+      }
+
+      .dish img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.2;
+        object-fit: cover;
+      }
+
+      .dish-info {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 1.1rem;
+      }
+
+      .dish h3 {
+        margin-bottom: 0.45rem;
+        font-size: 1.25rem;
+        font-weight: 400;
+      }
+
+      .dish p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-family: Arial, sans-serif;
+        font-size: 0.82rem;
+        line-height: 1.5;
+      }
+
+      .price {
+        color: var(--olive);
+        font-size: 1rem;
+        white-space: nowrap;
+      }
+
+      .story {
+        display: grid;
+        grid-template-columns: minmax(280px, 1fr) minmax(0, 0.9fr);
+        align-items: center;
+        gap: clamp(2.5rem, 8vw, 8rem);
+        background: var(--olive);
+        color: white;
+      }
+
+      .story img {
+        display: block;
+        width: 100%;
+        height: clamp(300px, 44vw, 520px);
+        object-fit: cover;
+      }
+
+      .story .eyebrow {
+        color: #e4b18b;
+      }
+
+      .story-copy {
+        color: rgba(255, 255, 255, 0.77);
+      }
+
+      .reservation {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        background: #e4dfd2;
+      }
+
+      .reservation h2 {
+        margin-bottom: 0.6rem;
+      }
+
+      .reservation p:not(.eyebrow) {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+      }
+
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.5rem clamp(1.5rem, 8vw, 8rem);
+        background: #24261f;
+        color: rgba(255, 255, 255, 0.75);
+        font-family: Arial, sans-serif;
+        font-size: 0.8rem;
+      }
+
+      .site-footer p {
+        margin: 0;
+      }
+
+      .site-footer a {
+        color: white;
+        text-decoration: none;
+      }
+
+      @media (max-width: 700px) {
+        .site-header {
+          padding-top: 1.2rem;
+        }
+
+        .site-nav {
+          gap: 0.85rem;
+          font-size: 0.73rem;
+        }
+
+        .nav-reserve {
+          padding: 0.6rem 0.7rem;
+        }
+
+        .intro,
+        .story {
+          grid-template-columns: 1fr;
+        }
+
+        .intro-image {
+          order: -1;
+        }
+
+        .menu-grid {
+          grid-template-columns: 1fr;
+          gap: 2.25rem;
+        }
+
+        .dish img {
+          aspect-ratio: 1.55;
+        }
+
+        .menu-heading,
+        .reservation {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .brand {
+          font-size: 0.95rem;
+        }
+
+        .site-nav {
+          gap: 0.65rem;
+          font-size: 0.68rem;
+        }
+
+        .nav-reserve {
+          padding: 0.5rem;
+        }
       }
     </style>
   </head>
   <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="La Table d'Émile, accueil">La Table <span>d'Émile</span></a>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="#carte">La carte</a>
+        <a href="#histoire">Notre histoire</a>
+        <a class="nav-reserve" href="#reservation">Réserver</a>
+      </nav>
+    </header>
+
     <main>
-      <p class="eyebrow">Un nouvel espace</p>
-      <h1>Bienvenue chez vous.</h1>
-      <p>Découvrez notre site et explorez les idées et les projets qui nous inspirent.</p>
-      <a href="apropos.html">En savoir plus</a>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">Restaurant de quartier · Lyon 2ᵉ</p>
+          <h1 id="hero-title">Le goût des bonnes choses.</h1>
+          <p class="hero-copy">
+            Une cuisine sincère, des produits de saison et le plaisir de se retrouver autour
+            d'une belle table.
+          </p>
+          <a class="button" href="#reservation">Réserver une table</a>
+        </div>
+      </section>
+
+      <section class="section intro" id="histoire">
+        <div>
+          <p class="eyebrow">Bienvenue chez nous</p>
+          <h2>La saison donne le ton, la cuisine fait le reste.</h2>
+          <p class="intro-copy">
+            Chez Émile, on cuisine avec ce que la nature nous offre de meilleur. Des assiettes
+            généreuses, des producteurs passionnés et une adresse où l'on se sent bien, tout
+            simplement.
+          </p>
+          <a class="text-link" href="#carte">Découvrir notre carte&nbsp; →</a>
+        </div>
+        <img
+          class="intro-image"
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80"
+          alt="Une table élégamment dressée dans une salle chaleureuse"
+          loading="lazy"
+        />
+      </section>
+
+      <section class="section menu-section" id="carte">
+        <div class="menu-heading">
+          <div>
+            <p class="eyebrow">Quelques incontournables</p>
+            <h2>La carte du moment</h2>
+          </div>
+          <a class="text-link" href="#reservation">La carte change au fil des saisons&nbsp; →</a>
+        </div>
+        <div class="menu-grid">
+          <article class="dish">
+            <img
+              src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=900&q=80"
+              alt="Plat de saison coloré composé de légumes frais"
+              loading="lazy"
+            />
+            <div class="dish-info">
+              <div>
+                <h3>Le marché du jour</h3>
+                <p>Légumes rôtis, herbes fraîches, jus maison</p>
+              </div>
+              <span class="price">18 €</span>
+            </div>
+          </article>
+          <article class="dish">
+            <img
+              src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=80"
+              alt="Pâtes fraîches servies avec des tomates et des herbes"
+              loading="lazy"
+            />
+            <div class="dish-info">
+              <div>
+                <h3>Les pâtes d'Émile</h3>
+                <p>Pâtes fraîches, tomates confites, parmesan</p>
+              </div>
+              <span class="price">21 €</span>
+            </div>
+          </article>
+          <article class="dish">
+            <img
+              src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80"
+              alt="Salade fraîche préparée avec des légumes de saison"
+              loading="lazy"
+            />
+            <div class="dish-info">
+              <div>
+                <h3>La belle salade</h3>
+                <p>Jeunes pousses, légumes croquants, vinaigrette maison</p>
+              </div>
+              <span class="price">16 €</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section story">
+        <img
+          src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80"
+          alt="Le chef prépare soigneusement un plat en cuisine"
+          loading="lazy"
+        />
+        <div>
+          <p class="eyebrow">Du champ à l'assiette</p>
+          <h2>Des produits choisis avec soin, cuisinés avec le cœur.</h2>
+          <p class="story-copy">
+            Nous travaillons avec des fermes et des artisans de la région pour vous proposer
+            une cuisine vivante, généreuse et respectueuse des saisons. Ici, tout est fait
+            maison et chaque ingrédient a sa place.
+          </p>
+        </div>
+      </section>
+
+      <section class="section reservation" id="reservation">
+        <div>
+          <p class="eyebrow">On vous garde une place&nbsp;?</p>
+          <h2>À très bientôt chez Émile.</h2>
+          <p>12 rue des Archers, Lyon 2ᵉ · Mar–Sam, 12h–14h et 19h–22h</p>
+        </div>
+        <a class="button" href="tel:+33478220000">Réserver · 04 78 22 00 00</a>
+      </section>
     </main>
+
+    <footer class="site-footer">
+      <p>© 2025 La Table d'Émile</p>
+      <p>Une cuisine de saison, au cœur de Lyon.</p>
+      <a href="mailto:bonjour@latableemile.fr">bonjour@latableemile.fr</a>
+    </footer>
   </body>
 </html>
